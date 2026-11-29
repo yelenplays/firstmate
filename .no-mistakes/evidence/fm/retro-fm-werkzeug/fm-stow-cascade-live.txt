@@ -1,0 +1,86 @@
+
+$ FM_HOME=<studio> bin/fm-stow-cascade.sh --last-pass   # before any pass
+last_stow=never
+exit=0
+
+$ FM_HOME=<studio> bin/fm-stow-cascade.sh --record-pass   # studio stows itself
+last_stow=2026-11-29T16:13:12Z
+exit=0
+
+$ FM_HOME=<studio> bin/fm-stow-cascade.sh --last-pass
+last_stow=2026-11-29T16:13:12Z
+exit=0
+
+$ primary: FM_STOW_CASCADE_TIMEOUT=8 bin/fm-stow-cascade.sh   # research stamp corrupted; farmac unroutable (real ssh)
+role=primary
+
+secondmate=studio
+placement=local
+home=/private/var/folders/9d/8w50jhgd79x63rgbq_5cyyvm0000gn/T/fm-lab.OUbj6j
+last_stow=2026-11-29T16:13:12Z
+budget_report=ok
+estimator=ceil(UTF-8 bytes / 3) conservative-local-estimate
+role=secondmate
+effective_budget_tokens=4000
+file=data/captain.md bytes=0 estimated_tokens=0 status=absent
+file=data/captain-shared.md bytes=0 estimated_tokens=0 status=absent
+file=data/learnings.md bytes=0 estimated_tokens=0 status=absent
+total_estimated_tokens=0
+budget_status=within-budget
+transport=direct
+reason=no recorded endpoint for this home
+
+secondmate=research
+placement=local
+home=/private/var/folders/9d/8w50jhgd79x63rgbq_5cyyvm0000gn/T/fm-lab.wY16Rk
+last_stow=unknown
+budget_report=ok
+estimator=ceil(UTF-8 bytes / 3) conservative-local-estimate
+role=secondmate
+effective_budget_tokens=4000
+file=data/captain.md bytes=0 estimated_tokens=0 status=absent
+file=data/captain-shared.md bytes=0 estimated_tokens=0 status=absent
+file=data/learnings.md bytes=0 estimated_tokens=0 status=absent
+total_estimated_tokens=0
+budget_status=within-budget
+transport=direct
+reason=no recorded endpoint for this home
+
+secondmate=farmac
+placement=remote
+host=10.255.255.1
+home=/tmp/fm-lab-remote-home-61026
+last_stow=unknown
+budget_report=timeout
+transport=unavailable
+reason=this home exceeded the 8s bound
+
+secondmates=3
+exceptions=1
+exit=3 elapsed=8s (bound 8s; two bounded steps would be >=16s)
+
+$ primary: bin/fm-stow-cascade.sh --record-pass research   # primary curated research directly
+last_stow=2026-11-29T16:13:20Z
+exit=0
+
+$ primary: bin/fm-stow-cascade.sh --record-pass farmac   # remote id must be refused
+error: secondmate farmac is remote; it records its own pass
+exit=1
+
+$ primary: bin/fm-stow-cascade.sh --last-pass extra   # invalid use
+exit=2
+
+$ primary: FM_STOW_CASCADE_TIMEOUT=8 bin/fm-stow-cascade.sh | grep -E 'secondmate=|last_stow='
+secondmate=studio
+last_stow=2026-11-29T16:13:12Z
+budget_report=ok
+transport=direct
+secondmate=research
+last_stow=2026-11-29T16:13:20Z
+budget_report=ok
+transport=direct
+secondmate=farmac
+last_stow=unknown
+budget_report=timeout
+transport=unavailable
+exit=3

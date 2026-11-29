@@ -1,0 +1,15 @@
+$ bin/fm-wake-drain.sh
+exit=0
+1795968827	1	check	a	check: lab wake a
+1795968827	2	check	b	check: lab wake b
+--- stderr
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 2 --recovery-generation 68603.1795968827.c4hjbK
+
+$ bin/fm-wake-drain.sh --ack-through 2 --recovery-generation 68603.1795968827.c4hjbK
+wake drain: acknowledged wakes through 2 (2 row(s) consumed)
+exit=0
+queue rows left:        0
+
+$ bin/fm-wake-drain.sh --ack-through 2 --recovery-generation 68603.1795968827.c4hjbK   # repeat: nothing left
+wake drain: acknowledged wakes through 2 (0 row(s) consumed)
+exit=0

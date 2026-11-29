@@ -1,0 +1,65 @@
+claude idle=1
+$ bin/fm-send.sh t1 "Reply with exactly FMOKLINE and nothing else."
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/9d/8w50jhgd79x63rgbq_5cyyvm0000gn/T/fm-lab.Wxc8Wm
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the requested message WILL still be sent.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+fm-send: steer recorded at /private/var/folders/9d/8w50jhgd79x63rgbq_5cyyvm0000gn/T/fm-lab.Wxc8Wm/state/t1.inbox/001.msg and doorbell rung in fm-lab-sendok-80672-6226:w1:p1
+exit=0
+001.msg
+handled
+$ bin/fm-send.sh t1 /context
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/9d/8w50jhgd79x63rgbq_5cyyvm0000gn/T/fm-lab.Wxc8Wm
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+fm-send: text delivered to fm-lab-sendok-80672-6226:w1:p1 (submit confirmed)
+exit=0
+$ bin/fm-send.sh t1 --key Escape
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /private/var/folders/9d/8w50jhgd79x63rgbq_5cyyvm0000gn/T/fm-lab.Wxc8Wm
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+exit=0  (no fm-send: line expected)
+--- pane screen after sends ---
+▝▜██████▀  Opus 5.5 with medium effort · Claude Ultra
+ ▝▝   ▝▝   /private/var/folders/9d/8w50jhgd79x63rgbq_5cyyvm0000gn/T/fm-lab.Wxc8Wm/work
+
+
+❯ : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each
+  in numeric order, then mv each into its handled/.
+
+  Ran 2 shell commands
+
+⏺ FMOKLINE
+
+✻ Cooked for 15s · done 5:11 PM
+
+❯ /context
+  ⎿  Context usage
+     ⛁ ⛁ ⛁ ⛁ ⛀ ⛁ ⛁ ⛁ ⛁ ⛁   Opus 5.5
+     ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁ ⛁   claude-opus-5-5
+     ⛁ ⛁ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   47.4k/220k tokens (22%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   Estimated tokens by category
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   ⛁ System prompt: 4k (2%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   ⛁ System tools: 2.5k (1%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   ⛁ MCP server instructions: 3k (1%)
+     ⛶ ⛶ ⛶ ⛶ ⛶ ⛝ ⛝ ⛝ ⛝ ⛝   ⛁ Custom agents: 215 (0.1%)
+     ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝ ⛝   ⛁ Memory files: 4.2k (2%)
+                           ⛁ Skills: 9.9k (4%)
+                           ⛁ Messages: 23.6k (11%)
+                           ⛶ Free space: 139.6k (63%)
+                           ⛝ Autocompact buffer: 33k (15%)
+
+     Auto-compact window:  220k tokens
+
+     365 MCP tools (loaded on-demand) · 4 agents · 1 memory file · 72 skills
+     /context all to expand
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Opus 5.5 medium  |  Chat 47.4k/1.00M (5%)  |  Usage Woche 46%  |  $0.29
+  ⏵⏵ bypass permissions on (shift+tab to cycle)
+teardown rc=0
